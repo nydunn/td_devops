@@ -1,0 +1,42 @@
+name: Prédire
+on:
+  workflow_dispatch:
+    inputs:
+      casser:
+        type: choice
+        options: [rien, lint, tests]
+        default: rien
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "lint" && [ "${{ inputs.casser }}" != "lint" ]
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "tests" && [ "${{ inputs.casser }}" != "tests" ]
+      - name: Rapport
+        if: always()
+        run: echo "rapport des tests"
+      - name: Publier
+        run: echo "publication"
+  build:
+    needs: [lint, tests]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build"
+  alerte:
+    needs: build
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Alerte !"
+  bilan:
+    needs: [lint, tests, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "lint=${{ needs.lint.result }}"
+          echo "tests=${{ needs.tests.result }}"
+          echo "build=${{ needs.build.result }}"

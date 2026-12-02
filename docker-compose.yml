@@ -1,0 +1,16 @@
+# Base PostgreSQL locale pour le développement et les tests d'intégration.
+# Démarrage : docker compose up -d
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: todos
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "app", "-d", "todos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

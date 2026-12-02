@@ -11,3 +11,6 @@ jobs:
     steps:
       - name: install npm
         uses: actions/setup-node@v3
+        with:
+          node-version: 16
+          cache: npm 

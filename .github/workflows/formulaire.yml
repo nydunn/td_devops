@@ -1,0 +1,16 @@
+name: formulaire
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  checkout-and-list:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: fromulaire
+        uses: actions/checkout@v4
+
+      - name: concatenate
+        run: ls -la

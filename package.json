@@ -17,7 +17,10 @@
     "db:migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
+    "audit": "^0.0.6",
+    "critical": "^9.1.0",
     "express": "^5.1.0",
+    "fix": "^0.0.6",
     "pg": "^8.13.1"
   },
   "devDependencies": {

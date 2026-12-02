@@ -1,16 +1,18 @@
-name: npm install
+name: CI
 
-on:
-  push:
-  workflow_dispatch:
+on: [push]
 
 jobs:
-  checkout-and-list:
+  lint:
     runs-on: ubuntu-latest
-
     steps:
-      - name: install npm
-        uses: actions/setup-node@v3
-        with:
-          node-version: 16
-          cache: npm 
+    - uses: actions/checkout@v1
+
+    - uses: c-hive/gha-npm-cache@v1
+      # with:
+        # directory: server # Optional, specify the folder of package-lock.json if not in the root directory
+
+    - name: Install JS dependencies
+      run: npm install
+    - name: Test
+      run: npm run test

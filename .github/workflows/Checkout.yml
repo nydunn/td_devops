@@ -1,4 +1,4 @@
-name: Checkout and list
+name: Checkout an d list
 
 on:
   push:
@@ -13,4 +13,4 @@ jobs:
         uses: actions/checkout@v4
 
       - name: List repository contents
-        run: ls -all
+        run: ls -la

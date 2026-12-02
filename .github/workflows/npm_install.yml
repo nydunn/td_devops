@@ -1,0 +1,13 @@
+name: npm install
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  checkout-and-list:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: install npm
+        uses: actions/setup-node@v3

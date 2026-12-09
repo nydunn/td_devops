@@ -1,0 +1,37 @@
+name: Build
+
+on:
+  workflow_run:
+    workflows: ["Tests"] # Doit correspondre exactement au "name:" de test.yml
+    types:
+      - completed
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build de l'application
+    runs-on: ubuntu-latest
+    # Vérifie que le workflow "Tests" a réussi (et non échoué ou été annulé),
+    # tout en autorisant le déclenchement manuel via workflow_dispatch
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - name: Récupération du code source
+        uses: actions/checkout@v4
+        with:
+          # Récupère exactement le commit qui vient d'être testé (ou HEAD si lancé manuellement)
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Installation de Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Compilation de l'application
+        run: npm run build

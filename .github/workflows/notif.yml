@@ -1,7 +1,7 @@
 name: Notification Discord
 
 on:
-  workflow_dispatch: # Ajoute un bouton "Run workflow" pour tester manuellement
+  workflow_dispatch:
   push:
     branches:
       - main

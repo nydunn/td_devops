@@ -1,5 +1,4 @@
-name: Notification Discord
-
+name: Notif Discrod
 on:
   workflow_dispatch:
   push:
@@ -16,7 +15,7 @@ jobs:
       REPO_NAME: ${{ github.repository }}
 
     steps:
-      - name: Publier le message sur Discord
+      - name: Publier message
         run: |
           curl -H "Content-Type: application/json" \
                -X POST \

@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
-      fail-fast: true # Annule immédiatement les autres jobs de la matrice dès qu'un échoue
+      fail-fast: true
       matrix:
         node-version: [22, 24]
 
@@ -89,3 +89,37 @@ jobs:
           name: app-build
           path: dist/
           retention-days: 7
+
+  # =========================================================
+  # JOB 3 : Notification Discord si tout est bon
+  # =========================================================
+  notify-success:
+    name: Notification Discord (OK)
+    runs-on: ubuntu-latest
+    needs: [test, build]
+    if: success() # Exécuté uniquement si test ET build ont réussi
+
+    steps:
+      - name: Envoyer notification de succès
+        uses: Ilshidur/action-discord@master
+        env:
+          WEBHOOKS_DISCORD: ${{ secrets.WEBHOOKS_DISCORD }}
+        with:
+          args: "C'est bon pour ${{ github.repository }} !"
+
+  # =========================================================
+  # JOB 4 : Notification Discord si ça a échoué
+  # =========================================================
+  notify-failure:
+    name: Notification Discord (KO)
+    runs-on: ubuntu-latest
+    needs: [test, build]
+    if: failure() # si test OU build échoue
+
+    steps:
+      - name: Envoyer notification d'échec
+        uses: Ilshidur/action-discord@master
+        env:
+          WEBHOOKS_DISCORD: ${{ secrets.WEBHOOKS_DISCORD }}
+        with:
+          args: "C'est pas bon pour ${{ github.repository }} !"

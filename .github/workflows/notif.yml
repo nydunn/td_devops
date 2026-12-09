@@ -1,4 +1,5 @@
-name: Notif Discrod
+name: Notif Discord
+
 on:
   workflow_dispatch:
   push:
@@ -10,14 +11,10 @@ jobs:
     name: Envoyer coucou sur Discord
     runs-on: ubuntu-latest
 
-    env:
-      WEBHOOKS_DISCORD: ${{ secrets.WEBHOOKS_DISCORD }}
-      REPO_NAME: ${{ github.repository }}
-
     steps:
-      name: Discord notification
-      env:
-        WEBHOOKS_DISCORD: ${{ secrets.WEBHOOKS_DISCORD }}
-      uses: action-discord@master
-      with:
-        args: 'The project {{ EVENT_PAYLOAD.repository.full_name }} has been deployed.'
+      - name: Discord notification
+        uses: Ilshidur/action-discord@master
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.WEBHOOKS_DISCORD }}
+        with:
+          args: "coucou ${{ github.repository }}"

@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      DISCORD_WEBHOOK: ${{ secrets.WEBHOOKS_DISCORD }}
+      WEBHOOKS_DISCORD: ${{ secrets.WEBHOOKS_DISCORD }}
       REPO_NAME: ${{ github.repository }}
 
     steps:

@@ -1,4 +1,4 @@
-name: CIA
+name: CI
 
 on:
   push:
@@ -7,9 +7,17 @@ on:
   workflow_dispatch:
 
 jobs:
+  # =========================================================
+  # JOB 1 : Tests exécutés en parallèle sur Node 22 et Node 24
+  # =========================================================
   test:
-    name: Tests (unitaires & intégration)
+    name: Tests (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: true # Annule immédiatement les autres jobs de la matrice dès qu'un échoue
+      matrix:
+        node-version: [22, 24]
 
     services:
       postgres:
@@ -33,10 +41,10 @@ jobs:
       - name: Récupération du code source
         uses: actions/checkout@v4
 
-      - name: Installation de Node.js 20
+      - name: Installation de Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ matrix.node-version }}
           cache: npm
 
       - name: Installation des dépendances
@@ -51,6 +59,9 @@ jobs:
       - name: Tests d'intégration
         run: npm run test:integration
 
+  # =========================================================
+  # JOB 2 : Build (attend la réussite de Node 22 ET Node 24)
+  # =========================================================
   build:
     name: Build de l'application
     runs-on: ubuntu-latest
@@ -60,10 +71,10 @@ jobs:
       - name: Récupération du code source
         uses: actions/checkout@v4
 
-      - name: Installation de Node.js 20
+      - name: Installation de Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Installation des dépendances

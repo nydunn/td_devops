@@ -78,7 +78,7 @@ jobs:
           cache: npm
 
       - name: Installation des dépendances
-        run: npm ci tpto
+        run: npm ci tpto,da,
 
       - name: Compilation de l'application
         run: npm run build

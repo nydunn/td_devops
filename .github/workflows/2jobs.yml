@@ -113,8 +113,8 @@ jobs:
   notify-failure:
     name: Notification Discord (KO)
     runs-on: ubuntu-latest
-    needs: [test, build]
-    if: failure() # si le test ou build échoue
+    needs:  build
+    if: ${{ failure() && needs.build.result == 'failure' }}
 
     steps:
       - name: Envoyer notification d'échec

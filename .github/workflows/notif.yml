@@ -15,9 +15,9 @@ jobs:
       REPO_NAME: ${{ github.repository }}
 
     steps:
-      - name: Publier message
-        run: |
-          curl -H "Content-Type: application/json" \
-               -X POST \
-               -d "{\"content\": \"coucou $REPO_NAME\"}" \
-               "$WEBHOOKS_DISCORD"
+      name: Discord notification
+      env:
+        WEBHOOKS_DISCORD: ${{ secrets.WEBHOOKS_DISCORD }}
+      uses: Ilshidur/action-discord@master
+      with:
+        args: 'The project {{ EVENT_PAYLOAD.repository.full_name }} has been deployed.'

@@ -1,0 +1,24 @@
+name: Notification Discord
+
+on:
+  workflow_dispatch: # Ajoute un bouton "Run workflow" pour tester manuellement
+  push:
+    branches:
+      - main
+
+jobs:
+  coucou-discord:
+    name: Envoyer coucou sur Discord
+    runs-on: ubuntu-latest
+
+    env:
+      DISCORD_WEBHOOK: ${{ secrets.WEBHOOKS_DISCORD }}
+      REPO_NAME: ${{ github.repository }}
+
+    steps:
+      - name: Publier le message sur Discord
+        run: |
+          curl -H "Content-Type: application/json" \
+               -X POST \
+               -d "{\"content\": \"coucou $REPO_NAME\"}" \
+               "$WEBHOOKS_DISCORD"
